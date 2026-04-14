@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yugma Solutions | AI-Powered Data Management Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --teal-900: #0a2e2e;
+  --teal-800: #0f3d3d;
+  --teal-700: #145454;
+  --teal-600: #1a6b6b;
+  --teal-500: #1f8282;
+  --teal-400: #2ba3a3;
+  --teal-300: #4ec4c4;
+  --teal-200: #8ddcdc;
+  --teal-100: #c5efef;
+  --teal-50: #e8f8f8;
+  --charcoal-900: #1a1a2e;
+  --charcoal-800: #242438;
+  --charcoal-700: #2e2e42;
+  --charcoal-600: #3a3a50;
+  --charcoal-500: #4a4a60;
+  --charcoal-400: #6a6a80;
+  --charcoal-300: #9a9ab0;
+  --charcoal-200: #c5c5d5;
+  --charcoal-100: #e2e2ec;
+  --charcoal-50: #f2f2f7;
+  --white: #ffffff;
+  --accent: #2ba3a3;
+  --accent-glow: rgba(43, 163, 163, 0.15);
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--white);
+  color: var(--charcoal-800);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  backdrop-filter: blur(20px);
+  background: rgba(255,255,255,0.88);
+  border-bottom: 1px solid rgba(43,163,163,0.1);
+  transition: all 0.3s;
+}
+nav.scrolled { background: rgba(255,255,255,0.96); box-shadow: 0 2px 30px rgba(10,46,46,0.06); }
+.nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+}
+.nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.nav-logo img { height: 44px; width: auto; }
+.nav-logo span {
+  font-family: var(--sans); font-weight: 700; font-size: 1.2rem;
+  color: var(--charcoal-800); letter-spacing: -0.02em;
+}
+.nav-logo .solutions-text { color: var(--teal-600); font-weight: 400; }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a {
+  font-size: 0.9rem; font-weight: 500; color: var(--charcoal-500);
+  text-decoration: none; letter-spacing: 0.01em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--teal-600); }
+.nav-cta {
+  background: var(--teal-700); color: var(--white) !important;
+  padding: 10px 24px; border-radius: 8px; font-weight: 600 !important;
+  transition: all 0.25s !important;
+}
+.nav-cta:hover { background: var(--teal-600) !important; transform: translateY(-1px); }
+
+.mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+.mobile-toggle span { display: block; width: 22px; height: 2px; background: var(--charcoal-700); margin: 5px 0; transition: 0.3s; }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  background: linear-gradient(165deg, var(--charcoal-900) 0%, var(--teal-900) 50%, var(--teal-800) 100%);
+  position: relative; overflow: hidden;
+  padding-top: 72px;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 800px 600px at 70% 40%, rgba(43,163,163,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 400px at 20% 80%, rgba(43,163,163,0.06) 0%, transparent 70%);
+}
+.hero-grid {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+.hero-inner {
+  max-width: 1200px; margin: 0 auto; padding: 80px 32px;
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+.hero-content { animation: fadeInUp 0.8s ease-out; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(43,163,163,0.12); border: 1px solid rgba(43,163,163,0.2);
+  padding: 8px 18px; border-radius: 100px; margin-bottom: 28px;
+  font-size: 0.82rem; font-weight: 500; color: var(--teal-300);
+  letter-spacing: 0.03em;
+}
+.hero-badge .dot { width: 6px; height: 6px; background: var(--teal-400); border-radius: 50%; animation: pulse 2s infinite; }
+.hero h1 {
+  font-family: var(--serif); font-weight: 400; font-size: clamp(2.8rem, 5vw, 4rem);
+  color: var(--white); line-height: 1.12; margin-bottom: 24px;
+  letter-spacing: -0.02em;
+}
+.hero h1 em { font-style: italic; color: var(--teal-300); }
+.hero p {
+  font-size: 1.1rem; color: rgba(255,255,255,0.65); max-width: 480px;
+  line-height: 1.7; margin-bottom: 40px;
+}
+.hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--teal-500); color: var(--white);
+  padding: 14px 32px; border-radius: 10px; font-weight: 600;
+  font-size: 0.95rem; text-decoration: none;
+  transition: all 0.25s; border: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--teal-400); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(43,163,163,0.25); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--teal-300);
+  padding: 14px 32px; border-radius: 10px; font-weight: 600;
+  font-size: 0.95rem; text-decoration: none;
+  border: 1px solid rgba(43,163,163,0.3);
+  transition: all 0.25s;
+}
+.btn-secondary:hover { background: rgba(43,163,163,0.08); border-color: var(--teal-400); }
+
+.hero-visual {
+  display: flex; justify-content: center; align-items: center;
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+.hero-logo-wrap {
+  position: relative; width: 340px; height: 340px;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-logo-wrap::before {
+  content: ''; position: absolute; inset: -20px;
+  background: radial-gradient(circle, rgba(43,163,163,0.08) 0%, transparent 70%);
+  border-radius: 50%; animation: breathe 4s ease-in-out infinite;
+}
+.hero-logo-wrap img {
+  width: 280px; height: auto; filter: drop-shadow(0 20px 60px rgba(0,0,0,0.3));
+}
+
+/* ===== SECTIONS ===== */
+.section { padding: 100px 32px; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-label {
+  font-size: 0.78rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.12em; color: var(--teal-600); margin-bottom: 12px;
+}
+.section-title {
+  font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 2.8rem);
+  color: var(--charcoal-900); line-height: 1.2; margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+.section-subtitle {
+  font-size: 1.05rem; color: var(--charcoal-400); max-width: 600px;
+  line-height: 1.7; margin-bottom: 56px;
+}
+
+/* ===== SERVICES ===== */
+.services-bg { background: var(--charcoal-50); }
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+}
+.service-card {
+  background: var(--white); border-radius: 16px;
+  padding: 40px 32px; position: relative; overflow: hidden;
+  border: 1px solid var(--charcoal-100);
+  transition: all 0.35s;
+}
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 50px rgba(10,46,46,0.08);
+  border-color: var(--teal-200);
+}
+.service-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--teal-500), var(--teal-300));
+  opacity: 0; transition: opacity 0.35s;
+}
+.service-card:hover::before { opacity: 1; }
+.service-icon {
+  width: 52px; height: 52px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--teal-50), var(--teal-100));
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px; font-size: 1.4rem;
+}
+.service-card h3 {
+  font-family: var(--sans); font-weight: 700; font-size: 1.15rem;
+  color: var(--charcoal-900); margin-bottom: 12px;
+}
+.service-card p { font-size: 0.92rem; color: var(--charcoal-400); line-height: 1.65; }
+
+/* ===== DOMAINS ===== */
+.domains-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px;
+}
+.domain-card {
+  text-align: center; padding: 36px 20px; border-radius: 14px;
+  background: var(--white); border: 1px solid var(--charcoal-100);
+  transition: all 0.3s;
+}
+.domain-card:hover {
+  border-color: var(--teal-300); transform: translateY(-3px);
+  box-shadow: 0 10px 35px rgba(10,46,46,0.06);
+}
+.domain-icon { font-size: 2rem; margin-bottom: 14px; display: block; }
+.domain-card h4 {
+  font-size: 0.92rem; font-weight: 600; color: var(--charcoal-800);
+  margin-bottom: 6px;
+}
+.domain-card p { font-size: 0.78rem; color: var(--charcoal-400); line-height: 1.5; }
+
+/* ===== WHY YUGMA ===== */
+.why-bg { background: linear-gradient(170deg, var(--charcoal-900) 0%, var(--teal-900) 100%); color: var(--white); }
+.why-bg .section-label { color: var(--teal-300); }
+.why-bg .section-title { color: var(--white); }
+.why-bg .section-subtitle { color: rgba(255,255,255,0.55); }
+.why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.why-card {
+  padding: 36px; border-radius: 16px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  transition: all 0.3s;
+}
+.why-card:hover { background: rgba(43,163,163,0.06); border-color: rgba(43,163,163,0.15); }
+.why-card .num {
+  font-family: var(--serif); font-size: 2.4rem; color: var(--teal-400);
+  line-height: 1; margin-bottom: 16px; font-style: italic;
+}
+.why-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; color: var(--white); }
+.why-card p { font-size: 0.9rem; color: rgba(255,255,255,0.55); line-height: 1.65; }
+
+/* ===== TECH ===== */
+.tech-bg { background: var(--charcoal-50); }
+.tech-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.tech-pill {
+  padding: 10px 22px; border-radius: 100px;
+  background: var(--white); border: 1px solid var(--charcoal-100);
+  font-size: 0.88rem; font-weight: 500; color: var(--charcoal-600);
+  transition: all 0.25s;
+}
+.tech-pill:hover { border-color: var(--teal-400); color: var(--teal-600); background: var(--teal-50); }
+
+/* ===== CTA / CONTACT ===== */
+.contact-section {
+  padding: 100px 32px;
+  background: var(--white);
+}
+.contact-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+}
+.contact-info h2 {
+  font-family: var(--serif); font-size: 2.4rem; color: var(--charcoal-900);
+  line-height: 1.2; margin-bottom: 20px; letter-spacing: -0.02em;
+}
+.contact-info p { font-size: 1rem; color: var(--charcoal-400); line-height: 1.7; margin-bottom: 36px; }
+.contact-detail {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px 0; border-bottom: 1px solid var(--charcoal-100);
+}
+.contact-detail:last-child { border-bottom: none; }
+.contact-detail .icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--teal-50); display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; color: var(--teal-600); flex-shrink: 0;
+}
+.contact-detail .text { font-size: 0.95rem; color: var(--charcoal-700); }
+.contact-detail .text small { display: block; font-size: 0.8rem; color: var(--charcoal-400); margin-top: 2px; }
+
+.contact-form {
+  background: var(--charcoal-50); padding: 44px; border-radius: 20px;
+  border: 1px solid var(--charcoal-100);
+}
+.contact-form h3 { font-size: 1.2rem; font-weight: 700; color: var(--charcoal-900); margin-bottom: 24px; }
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block; font-size: 0.82rem; font-weight: 600; color: var(--charcoal-600);
+  margin-bottom: 6px; letter-spacing: 0.02em;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 12px 16px; border-radius: 10px;
+  border: 1px solid var(--charcoal-200); background: var(--white);
+  font-family: var(--sans); font-size: 0.92rem; color: var(--charcoal-800);
+  transition: border-color 0.2s;
+  outline: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--teal-500); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-submit {
+  width: 100%; padding: 14px; border: none; border-radius: 10px;
+  background: var(--teal-600); color: var(--white);
+  font-family: var(--sans); font-weight: 600; font-size: 0.95rem;
+  cursor: pointer; transition: all 0.25s; margin-top: 8px;
+}
+.form-submit:hover { background: var(--teal-500); transform: translateY(-1px); }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--charcoal-900); color: rgba(255,255,255,0.45);
+  padding: 48px 32px 36px;
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 20px;
+}
+.footer-brand { display: flex; align-items: center; gap: 12px; }
+.footer-brand img { height: 36px; filter: brightness(0) invert(1); opacity: 0.6; }
+.footer-brand span { font-weight: 600; font-size: 0.95rem; color: rgba(255,255,255,0.7); }
+footer p { font-size: 0.82rem; }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+.footer-links a:hover { color: var(--teal-300); }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+.reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+  .hero p { margin-left: auto; margin-right: auto; }
+  .hero-buttons { justify-content: center; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .domains-grid { grid-template-columns: repeat(3, 1fr); }
+  .why-grid { grid-template-columns: 1fr; }
+  .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .mobile-toggle { display: block; }
+  .nav-links.open {
+    display: flex; flex-direction: column; position: absolute;
+    top: 72px; left: 0; right: 0; background: var(--white);
+    padding: 24px 32px; gap: 20px; border-bottom: 1px solid var(--charcoal-100);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  }
+  .hero { min-height: auto; padding: 120px 0 80px; }
+  .hero-logo-wrap { width: 220px; height: 220px; }
+  .hero-logo-wrap img { width: 180px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .domains-grid { grid-template-columns: repeat(2, 1fr); }
+  .form-row { grid-template-columns: 1fr; }
+  .section { padding: 64px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="Yugma1.png" alt="Yugma Solutions">
+      <span>Yugma<span class="solutions-text">Solutions</span></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#domains">Domains</a>
+      <a href="#why">Why Yugma</a>
+      <a href="#technology">Technology</a>
+      <a href="#contact" class="nav-cta">Get in Touch</a>
+    </div>
+    <button class="mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        AI + Data Management Consulting
+      </div>
+      <h1>Intelligent data.<br><em>Trusted decisions.</em></h1>
+      <p>We help enterprises build AI-ready data foundations by combining deep Master Data Management expertise with modern AI architecture — so your data works harder, smarter, and faster.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary">Start a Conversation &rarr;</a>
+        <a href="#services" class="btn-secondary">Explore Services</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-logo-wrap">
+        <img src="Yugma1.png" alt="Yugma Solutions">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services-bg" id="services">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">What We Do</div>
+      <div class="section-title">AI meets Master Data Management</div>
+      <div class="section-subtitle">Three tiers of expertise, from hands-on implementation to strategic advisory — each designed to make your data trustworthy and your AI initiatives successful.</div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">&#9881;</div>
+        <h3>MDM Implementation &amp; Optimization</h3>
+        <p>End-to-end Master Data Management deployment across Profisee, Informatica, and Stibo STEP. Architecture design, data modeling, matching rules, survivorship configuration, and stewardship workflows — built for scale and enhanced with AI-powered data quality.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">&#9670;</div>
+        <h3>AI + Data Architecture Advisory</h3>
+        <p>Strategic advisory for CDOs and data leaders standing up new MDM programs or modernizing legacy systems. AI integration roadmaps, agentic data quality workflows, vendor evaluation, and enterprise data governance frameworks designed for the AI era.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">&#9733;</div>
+        <h3>Enterprise AI Agent Architecture</h3>
+        <p>Production-grade AI system design connecting intelligent agents to your data platforms. Multi-agent orchestration, MCP server development, Claude API integration, and AI-powered automation for data matching, stewardship, and decision support.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">&#9729;</div>
+        <h3>Cloud Data Platform Engineering</h3>
+        <p>Medallion architecture design and implementation with Azure Data Factory, Microsoft Fabric, Snowflake, and Databricks. Data pipeline development, lakehouse architecture, and cloud migration strategies that create AI-ready data foundations.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">&#9878;</div>
+        <h3>Data Governance &amp; Compliance</h3>
+        <p>Enterprise data governance program design with dynamic data masking, role-based access controls, and audit frameworks. Purpose-built for regulated industries where data privacy and compliance aren't optional — they're foundational.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">&#10067;</div>
+        <h3>ServiceNow + AI Integration</h3>
+        <p>Workflow automation and AI integration for ServiceNow environments. Intelligent ticket routing, automated change management, and AI-powered ITSM processes that reduce manual work and accelerate service delivery across your organization.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOMAINS -->
+<section class="section" id="domains">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Industries We Serve</div>
+      <div class="section-title">Deep domain expertise where it matters</div>
+      <div class="section-subtitle">We bring specialized knowledge to industries where clean, governed data isn't just important — it's regulated, audited, and mission-critical.</div>
+    </div>
+    <div class="domains-grid reveal">
+      <div class="domain-card">
+        <span class="domain-icon">&#127973;</span>
+        <h4>Healthcare</h4>
+        <p>Patient data governance, clinical system integration, and HIPAA-compliant data management</p>
+      </div>
+      <div class="domain-card">
+        <span class="domain-icon">&#128176;</span>
+        <h4>Financial Services</h4>
+        <p>Advisor data management, compliance reporting, and regulatory data governance</p>
+      </div>
+      <div class="domain-card">
+        <span class="domain-icon">&#127891;</span>
+        <h4>Education</h4>
+        <p>Student records management, enrollment system integration, and district-wide data quality</p>
+      </div>
+      <div class="domain-card">
+        <span class="domain-icon">&#128230;</span>
+        <h4>Supply Chain</h4>
+        <p>Product data management, vendor master governance, and supply chain data harmonization</p>
+      </div>
+      <div class="domain-card">
+        <span class="domain-icon">&#128736;</span>
+        <h4>Operations</h4>
+        <p>Operational data integration, process automation, and cross-system data consistency</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY YUGMA -->
+<section class="section why-bg" id="why">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Why Yugma</div>
+      <div class="section-title">The intersection no one else covers</div>
+      <div class="section-subtitle">Most AI consultants don't understand data management. Most MDM consultants don't understand AI. We bridge that gap.</div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="num">01</div>
+        <h3>17+ Years of Enterprise Experience</h3>
+        <p>We've built and optimized MDM programs across some of the largest organizations in the country — school districts, financial firms, healthcare systems. This isn't theoretical knowledge. It's battle-tested expertise.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="num">02</div>
+        <h3>AI-Native Architecture</h3>
+        <p>We don't bolt AI onto old approaches. We design data architectures that are AI-ready from the ground up — using the latest in agentic AI, Model Context Protocol, and intelligent automation to transform how organizations manage their most critical data.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="num">03</div>
+        <h3>Platform-Deep, Not Platform-Locked</h3>
+        <p>Deep expertise across Profisee, Informatica, Snowflake, Azure, and Fabric means we recommend what's right for your organization — not what earns us the biggest vendor kickback. Platform-agnostic advice, platform-specific execution.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="num">04</div>
+        <h3>From Foundation to Future</h3>
+        <p>We don't just clean your data and leave. We build systems that get smarter over time — AI-augmented matching, automated stewardship, intelligent monitoring — so your data quality compounds instead of decaying.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section class="section tech-bg" id="technology">
+  <div class="section-inner" style="text-align: center;">
+    <div class="reveal">
+      <div class="section-label">Technology Stack</div>
+      <div class="section-title">Tools we work with daily</div>
+      <div class="section-subtitle" style="margin-left: auto; margin-right: auto;">We stay current so you don't have to. Our expertise spans the full data and AI ecosystem.</div>
+    </div>
+    <div class="tech-row reveal">
+      <span class="tech-pill">Profisee MDM</span>
+      <span class="tech-pill">Informatica MDM</span>
+      <span class="tech-pill">Stibo STEP</span>
+      <span class="tech-pill">Snowflake</span>
+      <span class="tech-pill">Azure Data Factory</span>
+      <span class="tech-pill">Microsoft Fabric</span>
+      <span class="tech-pill">Databricks</span>
+      <span class="tech-pill">Azure SQL</span>
+      <span class="tech-pill">Claude AI / Anthropic</span>
+      <span class="tech-pill">Model Context Protocol</span>
+      <span class="tech-pill">Python</span>
+      <span class="tech-pill">Azure DevOps</span>
+      <span class="tech-pill">ServiceNow</span>
+      <span class="tech-pill">Power BI</span>
+      <span class="tech-pill">Medallion Architecture</span>
+      <span class="tech-pill">Dynamic Data Masking</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info reveal">
+      <h2>Let's build something<br>intelligent together.</h2>
+      <p>Whether you're starting a new MDM program, modernizing legacy data systems, or exploring how AI can transform your data management — we'd love to hear from you.</p>
+      <div class="contact-detail">
+        <div class="icon">&#9742;</div>
+        <div class="text">
+          (813) 803-2624
+          <small>Monday – Friday, 9am – 6pm ET</small>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="icon">&#9993;</div>
+        <div class="text">
+          info@yugmasolutions.com
+          <small>We typically respond within 24 hours</small>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="icon">&#9673;</div>
+        <div class="text">
+          Land O' Lakes, Florida
+          <small>Serving clients nationwide, remote-first</small>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <h3>Send us a message</h3>
+      <form id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" name="first_name" required placeholder="John">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" name="last_name" required placeholder="Smith">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Work Email</label>
+          <input type="email" name="email" required placeholder="john@company.com">
+        </div>
+        <div class="form-group">
+          <label>Company</label>
+          <input type="text" name="company" placeholder="Company name">
+        </div>
+        <div class="form-group">
+          <label>What can we help with?</label>
+          <select name="service" required>
+            <option value="" disabled selected>Select a service area</option>
+            <option>MDM Implementation & Optimization</option>
+            <option>AI + Data Architecture Advisory</option>
+            <option>Enterprise AI Agent Architecture</option>
+            <option>Cloud Data Platform Engineering</option>
+            <option>Data Governance & Compliance</option>
+            <option>ServiceNow + AI Integration</option>
+            <option>Other / Not Sure Yet</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell us more</label>
+          <textarea name="message" placeholder="Briefly describe your project or challenge..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Message &rarr;</button>
+      </form>
+      <div id="formSuccess" style="display:none; text-align:center; padding: 40px 20px;">
+        <div style="font-size: 2.5rem; margin-bottom: 16px;">&#10003;</div>
+        <h3 style="color: var(--teal-600); margin-bottom: 8px;">Message sent!</h3>
+        <p style="color: var(--charcoal-400); font-size: 0.92rem;">We'll get back to you within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="Yugma2.png" alt="Yugma">
+      <span>Yugma Solutions</span>
+    </div>
+    <p>&copy; 2025 Yugma Tech LLC. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#domains">Industries</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Form handler
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('contactForm').style.display = 'none';
+  document.querySelector('.contact-form h3').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+
+// Close mobile nav on link click
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+</script>
+</body>
+</html>
